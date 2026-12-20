@@ -1,8 +1,9 @@
-package com.arrowcamera;
+package com.arrowtolook;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraftforge.client.ClientCommandHandler;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
@@ -13,31 +14,41 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
 
 import java.io.File;
 
-@Mod(modid = ArrowCamera.MODID, name = "Arrow Camera", version = "1.0.0",
+@Mod(modid = ArrowToLook.MODID, name = ArrowToLook.NAME, version = ArrowToLook.VERSION,
         clientSideOnly = true, acceptedMinecraftVersions = "[1.8.9]",
-        guiFactory = "com.arrowcamera.ArrowCameraGuiFactory")
-public class ArrowCamera {
-    public static final String MODID = "arrowcamera";
-    public static final String CATEGORY = "key.categories.arrowcamera";
+        guiFactory = "com.arrowtolook.ATLGuiFactory")
+public class ArrowToLook {
+    public static final String MODID = "atl";
+    public static final String MC_VERSION = "1.8.9";
+    public static final String NAME = "Arrow To Look (ATL) " + MC_VERSION;
+    public static final String VERSION = "1.1.0";
+    public static final String CATEGORY = "key.categories.atl";
+
+    public static final float DEFAULT_SPEED = 180.0F;
+    public static final float MIN_SPEED = 1.0F;
+    public static final float MAX_SPEED = 1080.0F;
+    private static final String KEY_SPEED = "rotationSpeed";
+    private static final String KEY_INVERT = "invertPitch";
 
     public static Configuration config;
     /** Rotation speed in degrees per second. */
-    public static float speed = 180.0F;
+    public static float speed = DEFAULT_SPEED;
     public static boolean invertPitch = false;
 
-    public static final KeyBinding KEY_UP = new KeyBinding("key.arrowcamera.up", Keyboard.KEY_UP, CATEGORY);
-    public static final KeyBinding KEY_DOWN = new KeyBinding("key.arrowcamera.down", Keyboard.KEY_DOWN, CATEGORY);
-    public static final KeyBinding KEY_LEFT = new KeyBinding("key.arrowcamera.left", Keyboard.KEY_LEFT, CATEGORY);
-    public static final KeyBinding KEY_RIGHT = new KeyBinding("key.arrowcamera.right", Keyboard.KEY_RIGHT, CATEGORY);
+    public static final KeyBinding KEY_UP = new KeyBinding("key.atl.up", Keyboard.KEY_UP, CATEGORY);
+    public static final KeyBinding KEY_DOWN = new KeyBinding("key.atl.down", Keyboard.KEY_DOWN, CATEGORY);
+    public static final KeyBinding KEY_LEFT = new KeyBinding("key.atl.left", Keyboard.KEY_LEFT, CATEGORY);
+    public static final KeyBinding KEY_RIGHT = new KeyBinding("key.atl.right", Keyboard.KEY_RIGHT, CATEGORY);
 
     private long lastNanos = -1L;
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        config = new Configuration(new File(event.getModConfigurationDirectory(), "arrowcamera.cfg"));
+        config = new Configuration(new File(event.getModConfigurationDirectory(), "ArrowToLook.cfg"));
         syncConfig();
     }
 
@@ -47,15 +58,28 @@ public class ArrowCamera {
         ClientRegistry.registerKeyBinding(KEY_DOWN);
         ClientRegistry.registerKeyBinding(KEY_LEFT);
         ClientRegistry.registerKeyBinding(KEY_RIGHT);
+        ClientCommandHandler.instance.registerCommand(new ATLCommand());
         MinecraftForge.EVENT_BUS.register(this);
     }
 
     public static void syncConfig() {
-        speed = config.getFloat("rotationSpeed", Configuration.CATEGORY_GENERAL, 180.0F, 1.0F, 1080.0F,
-                "Camera rotation speed in degrees per second while an arrow key is held.");
-        invertPitch = config.getBoolean("invertPitch", Configuration.CATEGORY_GENERAL, false,
-                "Swap the Look Up / Look Down directions.");
+        speed = config.getFloat(KEY_SPEED, Configuration.CATEGORY_GENERAL, DEFAULT_SPEED, MIN_SPEED, MAX_SPEED,
+                "Camera rotation speed in degrees per second while an arrow key is held. Also: /atl speed <value>");
+        invertPitch = config.getBoolean(KEY_INVERT, Configuration.CATEGORY_GENERAL, false,
+                "Swap the Look Up / Look Down directions. Also: /atl invert");
         if (config.hasChanged()) config.save();
+    }
+
+    public static void setSpeed(float value) {
+        config.getCategory(Configuration.CATEGORY_GENERAL).get(KEY_SPEED).set(Float.toString(value));
+        config.save();
+        syncConfig();
+    }
+
+    public static void setInvertPitch(boolean value) {
+        config.getCategory(Configuration.CATEGORY_GENERAL).get(KEY_INVERT).set(value);
+        config.save();
+        syncConfig();
     }
 
     @SubscribeEvent
@@ -86,7 +110,7 @@ public class ArrowCamera {
         if (yaw == 0F && pitch == 0F) return;
 
         float step = speed * dt;
-        // Entity.setAngles multiplies by 0.15 and updates prevRotation too (same path as mouse look),
+        // Entity.setAngles multiplies by 0.15 and also updates prevRotation (same path as mouse look),
         // so the camera turns smoothly without interpolation jitter. Positive pitch = look up.
         player.setAngles(yaw * step / 0.15F, pitch * step / 0.15F);
     }
@@ -95,6 +119,6 @@ public class ArrowCamera {
         int code = key.getKeyCode();
         if (code == 0) return false;
         // Read the physical key state so it works every frame, not only on game ticks.
-        return code < 0 ? org.lwjgl.input.Mouse.isButtonDown(code + 100) : Keyboard.isKeyDown(code);
+        return code < 0 ? Mouse.isButtonDown(code + 100) : Keyboard.isKeyDown(code);
     }
 }

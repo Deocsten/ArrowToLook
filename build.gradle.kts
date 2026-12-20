@@ -75,7 +75,7 @@ tasks.withType(JavaCompile::class) {
 }
 
 tasks.withType(org.gradle.jvm.tasks.Jar::class) {
-    archiveBaseName.set(modid)
+    archiveBaseName.set("ATL-$mcVersion")
     manifest.attributes.run {
 	    if (transformerFile.exists())
 			this["FMLAT"] = "${modid}_at.cfg"

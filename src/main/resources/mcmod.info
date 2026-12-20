@@ -1,11 +1,11 @@
 [
   {
     "modid": "${modid}",
-    "name": "Arrow Camera",
-    "description": "Rotate the camera with the arrow keys. Keys can be rebound in Options > Controls.",
+    "name": "Arrow To Look (ATL) ${mcversion}",
+    "description": "Rotate the camera with the arrow keys. Rebind keys in Options > Controls > Arrow To Look. Change speed with /atl speed <value>.",
     "version": "${version}",
     "mcversion": "${mcversion}",
-    "url": "https://github.com/Deocsten/ArrowCamera",
+    "url": "https://github.com/Deocsten/ArrowToLook-1.8.9",
     "authorList": ["Deocsten"],
     "credits": "",
     "logoFile": "",

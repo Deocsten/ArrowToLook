@@ -23,4 +23,4 @@ plugins {
 }
 
 
-rootProject.name = "arrowcamera"
+rootProject.name = "ArrowToLook"
