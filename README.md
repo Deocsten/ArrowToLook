@@ -2,6 +2,8 @@
 
 Mod client-side cho Minecraft **Forge 1.8.9** cho phép xoay camera bằng **các phím mũi tên** (↑ ↓ ← →).
 
+> Các phiên bản khác: [Forge 1.12.2](https://github.com/Deocsten/ArrowToLook-1.12.2) · [Fabric 1.20.1](https://github.com/Deocsten/ArrowToLook-1.20.1-fabric)
+
 ## Tính năng
 - ↑ / ↓: nhìn lên / nhìn xuống, ← / →: quay trái / phải.
 - Xoay mượt theo từng khung hình (không phụ thuộc FPS), dùng cùng cơ chế với chuột nên không bị giật.
