@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "${modid}",
+    "name": "Arrow Camera",
+    "description": "Rotate the camera with the arrow keys. Keys can be rebound in Options > Controls.",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://github.com/Deocsten/ArrowCamera",
+    "authorList": ["Deocsten"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
