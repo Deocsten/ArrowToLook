@@ -1,0 +1,14 @@
+key.categories.atl=Arrow To Look (ATL)
+key.atl.up=Look Up
+key.atl.down=Look Down
+key.atl.left=Look Left
+key.atl.right=Look Right
+atl.cmd.usage=/atl <speed [value] | invert [on|off] | reset | help>
+atl.cmd.help=§6Arrow To Look (ATL)§r commands:\n§e/atl speed§r - show the current speed\n§e/atl speed <%s-%s>§r - set speed (degrees/second)\n§e/atl invert [on|off]§r - invert up/down\n§e/atl reset§r - restore defaults
+atl.cmd.speed.current=[ATL] Current speed: %s°/s
+atl.cmd.speed.set=[ATL] Speed set to %s°/s
+atl.cmd.speed.invalid=[ATL] Speed must be a number from %s to %s
+atl.cmd.invert.set=[ATL] Invert up/down: %s
+atl.cmd.reset=[ATL] Settings reset (speed %s°/s, invert off)
+atl.on=ON
+atl.off=OFF

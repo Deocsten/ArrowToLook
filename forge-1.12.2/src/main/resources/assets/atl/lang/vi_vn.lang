@@ -1,0 +1,14 @@
+key.categories.atl=Arrow To Look (ATL)
+key.atl.up=Nhìn lên
+key.atl.down=Nhìn xuống
+key.atl.left=Quay trái
+key.atl.right=Quay phải
+atl.cmd.usage=/atl <speed [giá trị] | invert [on|off] | reset | help>
+atl.cmd.help=§6Arrow To Look (ATL)§r - các lệnh:\n§e/atl speed§r - xem tốc độ hiện tại\n§e/atl speed <%s-%s>§r - đặt tốc độ (độ/giây)\n§e/atl invert [on|off]§r - đảo chiều lên/xuống\n§e/atl reset§r - khôi phục mặc định
+atl.cmd.speed.current=[ATL] Tốc độ hiện tại: %s°/giây
+atl.cmd.speed.set=[ATL] Đã đặt tốc độ: %s°/giây
+atl.cmd.speed.invalid=[ATL] Tốc độ phải là số từ %s đến %s
+atl.cmd.invert.set=[ATL] Đảo chiều lên/xuống: %s
+atl.cmd.reset=[ATL] Đã khôi phục mặc định (tốc độ %s°/giây, không đảo chiều)
+atl.on=BẬT
+atl.off=TẮT
