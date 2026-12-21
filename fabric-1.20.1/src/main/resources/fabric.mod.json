@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "atl",
+	"version": "${version}",
+	"name": "Arrow To Look (ATL) 1.20.1",
+	"description": "Rotate the camera with the arrow keys. Rebind keys in Options > Controls > Key Binds > Arrow To Look (ATL). Change speed with /atl speed <value>.",
+	"authors": ["Deocsten"],
+	"contact": {
+		"sources": "https://github.com/Deocsten/ArrowToLook-1.20.1-fabric",
+		"issues": "https://github.com/Deocsten/ArrowToLook-1.20.1-fabric/issues"
+	},
+	"license": "Unlicense",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["com.arrowtolook.ArrowToLook"]
+	},
+	"depends": {
+		"fabricloader": ">=0.14.21",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
