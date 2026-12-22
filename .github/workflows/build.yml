@@ -1,0 +1,81 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["forge-*-v*", "fabric-*-v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to attach jars to releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { dir: forge-1.8.9,   java: 17 }
+          - { dir: forge-1.12.2,  java: 25 }
+          - { dir: fabric-1.16.x, java: 25 }
+          - { dir: fabric-1.20.1, java: 25 }
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build ${{ matrix.dir }}
+        working-directory: ${{ matrix.dir }}
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew build --console=plain 2>&1 | tee ../build-${{ matrix.dir }}.log
+
+      - name: Show the end of the build log as an annotation
+        if: failure()
+        run: |
+          TAIL=$(tail -n 120 build-${{ matrix.dir }}.log 2>/dev/null | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Gradle log tail (${{ matrix.dir }})::${TAIL}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.dir }}
+          path: ${{ matrix.dir }}/build/libs/*.jar
+
+  # Tag a release as <project>-v<version>, e.g. forge-1.12.2-v1.1.0
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          dir="${tag%-v*}"      # forge-1.12.2
+          ver="${tag##*-v}"     # 1.1.0
+          loader="${dir%%-*}"   # forge
+          mc="${dir#*-}"        # 1.12.2
+          title="ATL ${mc} ${loader^} v${ver}"
+          files=$(ls artifacts/"$dir"/*.jar | grep -vE -- '-(dev|sources|javadoc|all|without-deps)\.jar$')
+          echo "Files:"; echo "$files"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" $files --clobber
+          else
+            gh release create "$tag" $files --verify-tag --title "$title" \
+              --notes "Arrow To Look (ATL) ${ver} for ${loader^} ${mc}."
+          fi

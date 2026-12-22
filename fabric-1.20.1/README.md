@@ -2,7 +2,7 @@
 
 Mod client-side cho Minecraft **Fabric 1.20.1** cho phép xoay camera bằng **các phím mũi tên** (↑ ↓ ← →).
 
-> Các phiên bản khác: [Forge 1.8.9](https://github.com/Deocsten/ArrowToLook-1.8.9) · [Forge 1.12.2](https://github.com/Deocsten/ArrowToLook-1.12.2)
+> Tất cả phiên bản (1.8.9 · 1.12.2 · 1.16.x · 1.20.1): [Deocsten/ArrowToLook](https://github.com/Deocsten/ArrowToLook)
 
 ## Tính năng
 - ↑ / ↓: nhìn lên / nhìn xuống, ← / →: quay trái / phải.
@@ -24,7 +24,7 @@ Mod client-side cho Minecraft **Fabric 1.20.1** cho phép xoay camera bằng **c
 
 ## Cài đặt
 1. Cài [Fabric Loader](https://fabricmc.net/use/) cho 1.20.1 và [Fabric API](https://modrinth.com/mod/fabric-api).
-2. Tải `ATL-1.20.1-fabric-<phiên bản>.jar` ở trang [Releases](../../releases).
+2. Tải `ATL-1.20.1-fabric-<phiên bản>.jar` ở trang [Releases](https://github.com/Deocsten/ArrowToLook/releases).
 3. Chép vào thư mục `.minecraft/mods` rồi mở game.
 
 ## Tự build

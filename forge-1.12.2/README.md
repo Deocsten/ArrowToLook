@@ -2,7 +2,7 @@
 
 Mod client-side cho Minecraft **Forge 1.12.2** cho phép xoay camera bằng **các phím mũi tên** (↑ ↓ ← →).
 
-> Các phiên bản khác: [Forge 1.8.9](https://github.com/Deocsten/ArrowToLook-1.8.9) · [Fabric 1.20.1](https://github.com/Deocsten/ArrowToLook-1.20.1-fabric)
+> Tất cả phiên bản (1.8.9 · 1.12.2 · 1.16.x · 1.20.1): [Deocsten/ArrowToLook](https://github.com/Deocsten/ArrowToLook)
 
 ## Tính năng
 - ↑ / ↓: nhìn lên / nhìn xuống, ← / →: quay trái / phải.
@@ -24,7 +24,7 @@ Mod client-side cho Minecraft **Forge 1.12.2** cho phép xoay camera bằng **c�
 
 ## Cài đặt
 1. Cài Minecraft Forge 1.12.2 (14.23.5.2847 trở lên khuyến nghị).
-2. Tải `ATL-1.12.2-<phiên bản>.jar` ở trang [Releases](../../releases).
+2. Tải `ATL-1.12.2-<phiên bản>.jar` ở trang [Releases](https://github.com/Deocsten/ArrowToLook/releases).
 3. Chép vào thư mục `.minecraft/mods` rồi mở game.
 
 ## Tự build

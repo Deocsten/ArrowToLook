@@ -1,0 +1,20 @@
+{
+  "key.categories.atl": "Arrow To Look (ATL)",
+  "key.atl.up": "Nhìn lên",
+  "key.atl.down": "Nhìn xuống",
+  "key.atl.left": "Quay trái",
+  "key.atl.right": "Quay phải",
+  "atl.cmd.help.title": "§6Arrow To Look (ATL) - các lệnh:",
+  "atl.cmd.help.speed": "§e/atl speed§r - xem tốc độ hiện tại",
+  "atl.cmd.help.speedset": "§e/atl speed <%s-%s>§r - đặt tốc độ (độ/giây)",
+  "atl.cmd.help.invert": "§e/atl invert [on|off]§r - đảo chiều lên/xuống",
+  "atl.cmd.help.reset": "§e/atl reset§r - khôi phục mặc định",
+  "atl.cmd.speed.current": "§e[ATL] Tốc độ hiện tại: %s°/giây",
+  "atl.cmd.speed.set": "§a[ATL] Đã đặt tốc độ: %s°/giây",
+  "atl.cmd.speed.invalid": "§c[ATL] Tốc độ phải là số từ %s đến %s",
+  "atl.cmd.invert.set": "§a[ATL] Đảo chiều lên/xuống: %s",
+  "atl.cmd.reset": "§a[ATL] Đã khôi phục mặc định (tốc độ %s°/giây, không đảo chiều)",
+  "atl.cmd.usage": "§c[ATL] Lệnh không hợp lệ. Thử /atl help",
+  "atl.on": "BẬT",
+  "atl.off": "TẮT"
+}
