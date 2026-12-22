@@ -19,6 +19,8 @@ Một jar dùng cho cả 5 bản 1.16.x. Jar được biên dịch trên 1.16.5,
 ## Tự build
 `./gradlew build` → `build/libs/ATL-1.16.x-fabric-*.jar`.
 
+Ghi chú cho người phát triển: hai mixin (`GameRendererMixin`, `LocalPlayerMixin`) ghi thẳng tên *intermediary* của Fabric (`class_757.method_3192`, `class_746.method_3142`, giống nhau ở 1.16.1–1.16.5) nên không cần file refmap. Vì vậy mixin chỉ chạy trong jar đã build, không chạy trong môi trường dev (`runClient`).
+
 ---
 ## English
 Client-side Fabric mod for 1.16.1–1.16.5: rotate the camera with the arrow keys. Rebind in **Options → Controls → Arrow To Look (ATL)**; `/atl speed <1-1080>` sets the speed. One jar for all 1.16.x versions (built against 1.16.5). Requires Fabric API.
